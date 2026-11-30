@@ -21,9 +21,6 @@ This file provides following function. Other functions are used to deploying mai
 This function allows you to read one line from file descripter until reading file ends.
 If there is nothing to read or an error occurred, this function returns NULL. 
 
-#### null handling
-Even though reading file contains null, this function continues to read until file ends, or newline appears. In this case, using return value in functions for strings is not supported.
-
 ## get_next_line_utils.c
 This file provides helper functions, which is used to help get_next_line.c functions.
 
@@ -35,10 +32,6 @@ This file includes following headers.
 |---|---|
 |<unistd.h>|read(), size_t, NULL|
 |<stdlib.h>|malloc(), free()|
-|<stdint.h>|SIZE_MAX|
-
-### FALSE, TRUE
-FALSE, TRUE are set to 0, 1. I'm afraid of using C99 headers(because restrict keyword, which is introduced in C99 is forbidden in 42 subjects), so I don't use \<stdbool.h\>.
 
 ### SYSCALL_MAX
 0x7ffff000 is the max size to be handled by read, write, or similer system calls, so I defined it as a macro.
@@ -46,19 +39,22 @@ FALSE, TRUE are set to 0, 1. I'm afraid of using C99 headers(because restrict ke
 ### BUFFER_SIZE
 Sets buffer size read by one read. It is set to 4096 by default. In default, page size of Linux is 4096, so default value is set to be aligned to it. Of course you can change this value by -D option, like -D BUFFER_SIZE=42.
 
-### t_line_info (struct s_line_info)
+### t_buf (struct s_buf)
 Stores informations for each file descripter by linked list.
+Valgrind shows that there are still reachable bytes in memory, but it is assumed behaviour to manage multiple file descripter with one static variable.
 |type|name|description|
 |---|---|---|
 |int|fd|file descripter|
 |unsigned char *|buf|buffer with BUFFER_SIZE|
+|size_t|start|start point of buffer reading|
+|size_t|end||end point of buffer reading|
 |struct s_fd_info *|next|address of next node|
 
 ### t_result (struct s_result)
 Stores informations for return value.
 |type|name|description|
 |---|---|---|
-|char *|line|returning line terminated by '\0', may contain '\0'|
+|unsigned char *|line|returning line terminated by '\0', may contain '\0'|
 |size_t|len|length of line|
 
 # Instructions
@@ -84,9 +80,9 @@ int	open_fd(const char *file, int *dest_fd)
 	if (*dest_fd < 0)
 	{
 		printf("error in opening file: %s\n", file);
-		return (FALSE);
+		return (ERROR);
 	}
-	return (TRUE);
+	return (CONTINUE);
 }
 
 void	read_file(const char *file, int fd)
@@ -95,33 +91,36 @@ void	read_file(const char *file, int fd)
 	char	*cur_line;
 
 	what_line = 0;
-	while (TRUE)
+	cur_line = get_next_line(fd);
+	while (cur_line != NULL)
 	{
-		cur_line = get_next_line(fd);
-		if (cur_line == NULL)
-			break ;
 		printf("%s line %zu : %s", file, what_line, cur_line);
 		free(cur_line);
+		cur_line = get_next_line(fd);
 		what_line++;
 	}
-	printf("<<<file end>>>\n");
+	printf("<file end>\n");
 }
 
 int	main(void)
 {
-	int		readme_fd;
-	int		empty_fd;
+	int	readme_fd;
+	int	empty_fd;
 
-	if (!open_fd("README.md", &readme_fd))
+	if (open_fd("README.md", &readme_fd) == ERROR)
 		return (1);
-	if (!open_fd("empty.txt", &empty_fd))
+	if (open_fd("empty.txt", &empty_fd) == ERROR)
 	{
 		close(readme_fd);
 		return (1);
 	}
-	printf("---start---\n");
+	printf("---start---\n\n");
+	printf("README.md start\n\n");
 	read_file("README.md", readme_fd);
+	printf("\nREADME.md end\n\n");
+	printf("empty.txt start\n\n");
 	read_file("empty.txt", empty_fd);
+	printf("\nempty.txt end\n\n");
 	printf("----end----\n");
 	close(readme_fd);
 	close(empty_fd);
@@ -136,6 +135,7 @@ And saving code below as test.sh:
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=4096 main.c get_next_line.c get_next_line_utils.c -o test
 valgrind --leak-check=full --show-leak-kinds=all ./test
 rm -f ./test
+
 ```
 
 Then run this:
@@ -149,14 +149,14 @@ Then run this:
 	https://github.com/esmil/musl/blob/master/src/stdio/getdelim.c
 - musl implementation of getc_unlocked
 	https://github.com/esmil/musl/blob/master/src/internal/stdio_impl.h
-- explanation of this project (I didn't read latter section)
-	https://zenn.dev/grigri_grin/articles/bf45a9fa50f25f
 - man page, translated to Japanese
 	https://linuxjm.sourceforge.io
+- valgrind FAQ(referring still reachable)
+	https://valgrind.org/docs/manual/faq.html
 
 ## AI usage
-I used generative AI for searching information, and considering subject requirement.
+I used generative AI for searching information, reviewing my code and this file, and considering subject requirement.
 
 
 #### One last thing:
-testing not newline terminated file-> 
+testing not newline terminated file->
