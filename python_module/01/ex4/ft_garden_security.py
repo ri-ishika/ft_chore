@@ -3,7 +3,7 @@ class Plant:
         self._name: str = name
         self._height: float = height
         self._ages: int = ages
-        print("Created: ", end="")
+        print("Plant created: ", end="")
         self.show()
 
     def show(self) -> None:
