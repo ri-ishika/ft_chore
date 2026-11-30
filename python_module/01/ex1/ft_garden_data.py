@@ -1,11 +1,11 @@
 class Plant:
-    def __init__(self, name: str, height: int, days: int):
+    def __init__(self, name: str, height: int, ages: int) -> None:
         self.name: str = name
         self.height: int = height
-        self.days: int = days
+        self.ages: int = ages
 
-    def show(self):
-        print(f'{self.name}: {self.height}cm, {self.days} days old')
+    def show(self) -> None:
+        print(f'{self.name}: {self.height}cm, {self.ages} days old')
 
 
 def main() -> None:
