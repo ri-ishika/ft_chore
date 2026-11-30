@@ -6,7 +6,7 @@
 /*   By: riishika <riishika@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 17:46:55 by riishika          #+#    #+#             */
-/*   Updated: 2026/11/30 15:36:42 by riishika         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:10:27 by riishika         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ char	*get_next_line(int fd);
 void	*ft_memcpy(void *dest, const void *src, size_t n);
 void	*nrealloc(void *ptr, size_t old_size, size_t new_size);
 void	*ft_memchr(const void *s, int c, size_t n);
-void	*free_infos(t_buf **bufs);
+void	remove_info(t_buf **infos, int fd);
 t_buf	*info_alloc(int fd);
 
 #endif

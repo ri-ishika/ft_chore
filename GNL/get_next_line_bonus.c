@@ -6,7 +6,7 @@
 /*   By: riishika <riishika@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 17:46:16 by riishika          #+#    #+#             */
-/*   Updated: 2026/11/30 15:36:53 by riishika         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:10:46 by riishika         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static t_buf	*find_info(t_buf **infos, int fd)
 		return (cur_info);
 	cur_info = info_alloc(fd);
 	if (cur_info == NULL)
-		return (free_infos(infos));
+		return (NULL);
 	cur_info->next = *infos;
 	*infos = cur_info;
 	return (cur_info);

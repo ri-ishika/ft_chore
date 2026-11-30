@@ -6,7 +6,7 @@
 /*   By: riishika <riishika@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 17:46:38 by riishika          #+#    #+#             */
-/*   Updated: 2026/11/30 15:37:04 by riishika         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:11:00 by riishika         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,21 +61,18 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	return (NULL);
 }
 
-void	*free_infos(t_buf **bufs)
+void	remove_info(t_buf **infos, int fd)
 {
-	t_buf	*cur_info;
-	t_buf	*next_info;
+	t_buf	*target;
 
-	cur_info = *bufs;
-	while (cur_info != NULL)
-	{
-		next_info = cur_info->next;
-		free(cur_info->buf);
-		free(cur_info);
-		cur_info = next_info;
-	}
-	*bufs = NULL;
-	return (NULL);
+	while (*infos != NULL && (*infos)->fd != fd)
+		infos = &(*infos)->next;
+	if (*infos == NULL)
+		return ;
+	target = *infos;
+	*infos = target->next;
+	free(target->buf);
+	free(target);
 }
 
 t_buf	*info_alloc(int fd)
