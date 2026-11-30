@@ -6,7 +6,7 @@
 /*   By: riishika <riishika@student.42tokyo.jp>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 17:46:38 by riishika          #+#    #+#             */
-/*   Updated: 2026/11/17 19:23:13 by riishika         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:07:19 by riishika         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,22 +29,16 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 	return (dest);
 }
 
-void	*ft_realloc(void *ptr, size_t size)
+void	*nrealloc(void *ptr, size_t old_size, size_t new_size)
 {
 	unsigned char	*result;
 
-	if (size == 0)
-	{
-		result = malloc(1);
-		if (result == NULL)
-			return (NULL);
-		return (result);
-	}
-	result = malloc(size);
+	result = malloc(new_size);
 	if (result == NULL)
 		return (NULL);
 	if (ptr != NULL)
-		ft_memcpy(result, ptr, size);
+		ft_memcpy(result, ptr, old_size);
+	free(ptr);
 	return ((void *)result);
 }
 
@@ -67,21 +61,39 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	return (NULL);
 }
 
-ssize_t	free_line(t_result *result, ssize_t bytes)
+void	*free_infos(t_buf **bufs)
 {
-	free(result->line);
-	return (bytes);
+	t_buf	*cur_info;
+	t_buf	*next_info;
+
+	cur_info = *bufs;
+	while (cur_info != NULL)
+	{
+		next_info = cur_info->next;
+		free(cur_info->buf);
+		free(cur_info);
+		cur_info = next_info;
+	}
+	*bufs = NULL;
+	return (NULL);
 }
 
-t_fd_info	*info_alloc(int fd)
+t_buf	*info_alloc(int fd)
 {
-	t_fd_info	*new_info;
+	t_buf	*new_info;
 
-	new_info = malloc(sizeof(t_fd_info));
+	new_info = malloc(sizeof(t_buf));
 	if (new_info == NULL)
 		return (NULL);
+	new_info->buf = malloc(BUFFER_SIZE);
+	if (new_info->buf == NULL)
+	{
+		free(new_info);
+		return (NULL);
+	}
 	new_info->fd = fd;
 	new_info->next = NULL;
-	new_info->buf_start = new_info->buf;
+	new_info->start = 0;
+	new_info->end = 0;
 	return (new_info);
 }
