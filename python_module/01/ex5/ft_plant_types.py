@@ -3,6 +3,12 @@ class Plant:
         self._name: str = name
         self._height: float = height
         self._ages: int = ages
+        if (height < 0 or ages < 0):
+            print(f"{self._name}: Error, negative value passed, the value set to 0")
+            if (self._height < 0):
+                self._height: float = 0
+            if (self._ages < 0):
+                self._ages: int = 0
 
     def show(self) -> None:
         print(f'{self._name}: {self._height}cm, {self._ages} days old')
@@ -17,17 +23,17 @@ class Plant:
         if (height < 0):
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
-            return
-        self._height = height
-        print(f"Height updated: {round(self._height)}cm")
+        else:
+            self._height = height
+            print(f"Height updated: {round(self._height)}cm")
 
     def set_age(self, ages: int) -> None:
         if (ages < 0):
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
-            return
-        self._ages = ages
-        print(f"Age updated: {self._ages} days")
+        else:
+            self._ages = ages
+            print(f"Age updated: {self._ages} days")
 
     def get_height(self) -> float:
         return self._height
@@ -67,8 +73,8 @@ class Tree(Plant):
         print(f" Trunk diameter: {self._trunk_diameter}cm")
 
     def produce_shade(self) -> None:
-        print(f"")
-        print(f" Tree {self._name} now produces a shade of {self._height}cm long", end="")
+        print(f"[asking the {self._name.lower()} to produce shade]")
+        print(f"Tree {self._name} now produces a shade of {self._height}cm long", end="")
         print(f" and {self._trunk_diameter}cm wide.")
 
 
@@ -85,10 +91,10 @@ class Vegetable(Plant):
         print(f" Nutritional value: {self._nutritional_value}")
 
     def grow_and_age(self, days: int) -> None:
-        print(f"make {self._name.lower()} grow and age for {days} days")
+        print(f"[make {self._name.lower()} grow and age for {days} days]")
         self._height = self._height + days * 1.6
         self._nutritional_value = self._nutritional_value + days
-        super().set_age(self._ages + days)
+        self._ages += + days
 
 def main() -> None:
     print('=== Garden Plant Types ===')

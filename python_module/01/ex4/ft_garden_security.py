@@ -3,11 +3,18 @@ class Plant:
         self._name: str = name
         self._height: float = height
         self._ages: int = ages
-        print("Plant created: ", end="")
-        self.show()
+        if (height < 0 or ages < 0):
+            print(f"{self._name}: Error, negative value passed, the value set to 0")
+            if (self._height < 0):
+                self._height: float = 0
+            if (self._ages < 0):
+                self._ages: int = 0
+        else:
+            print("Plant created: ", end="")
+            self.show()
 
     def show(self) -> None:
-        print(f'Current state: {self._name}: {self._height}cm, {self._ages} days old')
+        print(f'{self._name}: {self._height}cm, {self._ages} days old')
 
     def grow(self) -> None:
         self._height = round(self._height + 0.8, 1)
@@ -19,17 +26,17 @@ class Plant:
         if (height < 0):
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
-            return
-        self._height = height
-        print(f"Height updated: {round(self._height)}cm")
+        else:
+            self._height = height
+            print(f"Height updated: {round(self._height)}cm")
 
     def set_age(self, ages: int) -> None:
         if (ages < 0):
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
-            return
-        self._ages = ages
-        print(f"Age updated: {self._ages} days")
+        else:
+            self._ages = ages
+            print(f"Age updated: {self._ages} days")
 
     def get_height(self) -> float:
         return self._height
