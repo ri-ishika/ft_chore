@@ -18,11 +18,11 @@ class Plant:
 
 def main() -> None:
     print('=== Plant Factory Output ===')
-    rose = Plant('Rose', 25.0, 30)
-    oak = Plant('Oak', 200.0, 365)
-    cactus = Plant('Cactus', 5.0, 90)
-    sunflower = Plant('Sunflower', 80.0, 45)
-    fern = Plant('Fern', 15.0, 120)
+    Plant('Rose', 25.0, 30)
+    Plant('Oak', 200.0, 365)
+    Plant('Cactus', 5.0, 90)
+    Plant('Sunflower', 80.0, 45)
+    Plant('Fern', 15.0, 120)
 
 
 if __name__ == '__main__':
