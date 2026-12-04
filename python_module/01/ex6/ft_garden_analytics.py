@@ -16,7 +16,11 @@ class Plant:
 
     @classmethod
     def create_anonymous(cls, name: str, height: float, ages: int) -> Plant:
-        return Plant('Anonymous', height, )
+        if (height < 0):
+            height = 0
+        if (ages < 0):
+            ages = 0
+        return Plant('Anonymous', height, ages)
 
     def show(self) -> None:
         print(f'{self._name}: {self._height}cm, {self._ages} days old')
